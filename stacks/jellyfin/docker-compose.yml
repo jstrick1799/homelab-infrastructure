@@ -1,0 +1,16 @@
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: jellyfin
+    network_mode: host
+    group_add:
+      - "${RENDER_GID}"
+    devices:
+      - /dev/dri:/dev/dri
+    environment:
+      - TZ=${TIMEZONE}
+    volumes:
+      - ${BASE_DATA_DIR}/jellyfin/config:/config
+      - ${MEDIA_DIR}/.jellyfin-cache:/cache
+      - ${MEDIA_DIR}:/media:ro
+    restart: unless-stopped
