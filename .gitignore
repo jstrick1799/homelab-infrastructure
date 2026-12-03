@@ -1,0 +1,15 @@
+# Environment & Secrets
+.env
+*.env.local
+secrets/
+
+# Persistent Data & Caches
+data/
+config/
+cache/
+*.db
+*.sqlite
+
+# OS Files
+.DS_Store
+Thumbs.db
