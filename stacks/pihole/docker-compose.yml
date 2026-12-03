@@ -1,0 +1,16 @@
+services:
+  pihole:
+    image: pihole/pihole:latest
+    container_name: pihole
+    network_mode: host
+    environment:
+      TZ: ${TIMEZONE}
+      WEBPASSWORD: ${PIHOLE_WEBPASSWORD}
+      WEBPORT: 8080
+      DNSMASQ_LISTENING: local
+    volumes:
+      - ${BASE_DATA_DIR}/pihole/etc-pihole:/etc/pihole
+      - ${BASE_DATA_DIR}/pihole/etc-dnsmasq.d:/etc/dnsmasq.d
+    cap_add:
+      - NET_ADMIN
+    restart: unless-stopped
