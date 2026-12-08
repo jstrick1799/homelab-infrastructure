@@ -1,0 +1,21 @@
+services:
+  beszel:
+    image: henrygd/beszel:latest
+    container_name: beszel
+    ports:
+      - "${LAN_IP}:8090:8090"
+      - "${TAILSCALE_IP}:8090:8090"
+    volumes:
+      - ${BASE_DATA_DIR}/beszel/data:/beszel_data
+    restart: unless-stopped
+
+  beszel-agent:
+    image: henrygd/beszel-agent:latest
+    container_name: beszel-agent
+    network_mode: host
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    environment:
+      PORT: 45876
+      KEY: "${BESZEL_AGENT_KEY}"
+    restart: unless-stopped
