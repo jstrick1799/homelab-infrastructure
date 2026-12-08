@@ -1,15 +1,15 @@
 services:
   homarr:
-    image: ghcr.io/ajnart/homarr:latest
+    image: ghcr.io/homarr-labs/homarr:latest
     container_name: homarr
     ports:
       - "${LAN_IP}:7575:7575"
       - "${TAILSCALE_IP}:7575:7575"
     environment:
       - TZ=${TIMEZONE}
+      - SECRET_ENCRYPTION_KEY=${HOMARR_SECRET_KEY}
+      - NODE_OPTIONS=--no-network-family-autoselection
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock:ro
-      - ${BASE_DATA_DIR}/homarr/configs:/app/data/configs
-      - ${BASE_DATA_DIR}/homarr/icons:/app/public/icons
-      - ${BASE_DATA_DIR}/homarr/data:/data
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ${BASE_DATA_DIR}/homarr/appdata:/appdata
     restart: unless-stopped
